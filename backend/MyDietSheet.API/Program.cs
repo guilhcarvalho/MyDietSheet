@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using MyDietSheet.API.Data;
+using MyDietSheet.API.Repositories;
+using MyDietSheet.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +18,16 @@ if (string.IsNullOrWhiteSpace(connectionString))
         "Set it via User Secrets (development) or environment variable (production).");
 }
 
-builder.Services.AddDbContext<MyDietSheetContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddDbContext<MyDietSheetContext>
+(
+    options => options.UseNpgsql(connectionString)
+);
+
+// Repository add
+builder.Services.AddScoped<UserRepository>();
+
+// Service add
+builder.Services.AddScoped<UserService>();
 
 var app = builder.Build();
 
