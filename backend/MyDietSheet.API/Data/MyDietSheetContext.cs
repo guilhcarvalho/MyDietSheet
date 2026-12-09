@@ -20,9 +20,9 @@ public class MyDietSheetContext: DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder);
-
-        modelBuilder.Entity<FoodNutrient>()
-        .HasKey(fn => new { fn.FoodId, fn.NutrientId });
+        modelBuilder
+            .ApplyConfigurationsFromAssembly(
+            typeof(MyDietSheetContext
+            ).Assembly);
     }
 }

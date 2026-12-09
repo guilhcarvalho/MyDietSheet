@@ -43,7 +43,7 @@ namespace MyDietSheet.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Foods", (string)null);
+                    b.ToTable("Foods");
                 });
 
             modelBuilder.Entity("FoodNutrient", b =>
@@ -83,7 +83,7 @@ namespace MyDietSheet.API.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Meals", (string)null);
+                    b.ToTable("Meals");
                 });
 
             modelBuilder.Entity("MealItem", b =>
@@ -109,7 +109,7 @@ namespace MyDietSheet.API.Migrations
 
                     b.HasIndex("MealId");
 
-                    b.ToTable("Items", (string)null);
+                    b.ToTable("Items");
                 });
 
             modelBuilder.Entity("Nutrient", b =>
@@ -130,7 +130,7 @@ namespace MyDietSheet.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Nutrients", (string)null);
+                    b.ToTable("Nutrients");
                 });
 
             modelBuilder.Entity("Planning", b =>
@@ -156,7 +156,7 @@ namespace MyDietSheet.API.Migrations
 
                     b.HasIndex("WeekId");
 
-                    b.ToTable("Plannings", (string)null);
+                    b.ToTable("Plannings");
                 });
 
             modelBuilder.Entity("User", b =>
@@ -177,12 +177,19 @@ namespace MyDietSheet.API.Migrations
 
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
                     b.Property<Guid>("Uuid")
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Username")
+                        .IsUnique();
 
                     b.ToTable("Users", (string)null);
                 });
@@ -204,7 +211,7 @@ namespace MyDietSheet.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Weeks", (string)null);
+                    b.ToTable("Weeks");
                 });
 
             modelBuilder.Entity("FoodNutrient", b =>
