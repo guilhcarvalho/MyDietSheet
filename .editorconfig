@@ -1,0 +1,9 @@
+root = true
+
+[*.cs]
+
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_diagnostic.IDE0161.severity = warning
+
+
+dotnet_diagnostic.CA1822.severity = warning
