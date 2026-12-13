@@ -1,16 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System.Reflection.Emit;
+using MyDietSheet.API.Models;
 
-namespace MyDietSheet.API.Data.Mappings
+namespace MyDietSheet.API.Data.Mappings;
+
+public class FoodNutrientMap : IEntityTypeConfiguration<FoodNutrient>
 {
-    public class FoodNutrientMap : IEntityTypeConfiguration<FoodNutrient>
+    public void Configure(EntityTypeBuilder<FoodNutrient> builder)
     {
-        public void Configure(EntityTypeBuilder<FoodNutrient> builder)
-        {
-            builder.ToTable("FoodNutrients");
+        builder.ToTable("FoodNutrients");
 
-            builder.HasKey(fn => new { fn.FoodId, fn.NutrientId });
-        }
+        builder.HasKey(fn => new { fn.FoodId, fn.NutrientId });
     }
 }

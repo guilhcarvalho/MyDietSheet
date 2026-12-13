@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using MyDietSheet.API.Models;
 
 namespace MyDietSheet.API.Data;
 

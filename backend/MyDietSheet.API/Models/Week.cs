@@ -1,3 +1,5 @@
+namespace MyDietSheet.API.Models;
+
 public class Week
 {
     public int Id { get; set; }

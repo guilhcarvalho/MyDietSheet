@@ -1,3 +1,5 @@
+namespace MyDietSheet.API.Models;
+
 public class FoodNutrient
 {
     public int FoodId { get; set; }
