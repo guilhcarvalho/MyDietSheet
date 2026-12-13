@@ -13,7 +13,7 @@ namespace MyDietSheet.API.Migrations
 {
     [DbContext(typeof(MyDietSheetContext))]
     [Migration("20261209183958_UsersTable_maps")]
-    partial class UsersTable_maps
+    partial class UsersTableMaps
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
