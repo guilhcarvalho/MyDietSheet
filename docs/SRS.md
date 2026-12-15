@@ -31,6 +31,7 @@ Um site de dieta feito para o dia a dia das pessoas que treinam ou apenas seguem
 - **RF15:** Os nutrientes serão preenchidos automaticamente ao selecionar o alimento e serão tratados apenas calorias e macronutrientes principais.
 - **RF16:** O site disponibilizará uma página para consulta e navegação dos alimentos da tabela TACO.
 - **RF17:** Um usuário só poderá visualizar, alterar e excluir as refeições salvas e o planejamento que lhe pertencem. Tentativas de acessar dados de outro usuário devem ser negadas.
+- **RF18:** O usuário terá a funcionalidade de excluir a própria conta, cujo uso deverá ser exclusivo do proprietário. Tentativas de exclusão vindas de outros usuários devem ser negadas e inacessíveis.
 
 ## Requisitos não funcionais
 
