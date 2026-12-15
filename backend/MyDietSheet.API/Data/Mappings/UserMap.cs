@@ -26,5 +26,10 @@ public class UserMap : IEntityTypeConfiguration<User>
             .IsRequired();
         builder.HasIndex(x => x.Email)
             .IsUnique();
+
+        // Created_at column
+        builder.Property(x => x.Created_at)
+            .HasDefaultValueSql("CURRENT_TIMESTAMP")
+            .ValueGeneratedOnAdd();
     }
 }

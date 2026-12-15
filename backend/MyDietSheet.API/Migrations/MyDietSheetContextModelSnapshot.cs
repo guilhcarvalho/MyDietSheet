@@ -17,12 +17,12 @@ namespace MyDietSheet.API.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.4")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Food", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Food", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -46,7 +46,7 @@ namespace MyDietSheet.API.Migrations
                     b.ToTable("Foods");
                 });
 
-            modelBuilder.Entity("FoodNutrient", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.FoodNutrient", b =>
                 {
                     b.Property<int>("FoodId")
                         .HasColumnType("integer");
@@ -64,7 +64,7 @@ namespace MyDietSheet.API.Migrations
                     b.ToTable("FoodNutrients", (string)null);
                 });
 
-            modelBuilder.Entity("Meal", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Meal", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -86,7 +86,7 @@ namespace MyDietSheet.API.Migrations
                     b.ToTable("Meals");
                 });
 
-            modelBuilder.Entity("MealItem", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.MealItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -112,7 +112,7 @@ namespace MyDietSheet.API.Migrations
                     b.ToTable("Items");
                 });
 
-            modelBuilder.Entity("Nutrient", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Nutrient", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -133,7 +133,7 @@ namespace MyDietSheet.API.Migrations
                     b.ToTable("Nutrients");
                 });
 
-            modelBuilder.Entity("Planning", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Planning", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -159,13 +159,18 @@ namespace MyDietSheet.API.Migrations
                     b.ToTable("Plannings");
                 });
 
-            modelBuilder.Entity("User", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Created_at")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -174,6 +179,9 @@ namespace MyDietSheet.API.Migrations
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<DateTime?>("Updated_at")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Username")
                         .IsRequired()
@@ -194,7 +202,7 @@ namespace MyDietSheet.API.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
-            modelBuilder.Entity("Week", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Week", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -214,15 +222,15 @@ namespace MyDietSheet.API.Migrations
                     b.ToTable("Weeks");
                 });
 
-            modelBuilder.Entity("FoodNutrient", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.FoodNutrient", b =>
                 {
-                    b.HasOne("Food", "Food")
+                    b.HasOne("MyDietSheet.API.Models.Food", "Food")
                         .WithMany("FoodNutrients")
                         .HasForeignKey("FoodId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Nutrient", "Nutrient")
+                    b.HasOne("MyDietSheet.API.Models.Nutrient", "Nutrient")
                         .WithMany("FoodNutrients")
                         .HasForeignKey("NutrientId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -233,9 +241,9 @@ namespace MyDietSheet.API.Migrations
                     b.Navigation("Nutrient");
                 });
 
-            modelBuilder.Entity("Meal", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Meal", b =>
                 {
-                    b.HasOne("User", "User")
+                    b.HasOne("MyDietSheet.API.Models.User", "User")
                         .WithMany("Meals")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -244,15 +252,15 @@ namespace MyDietSheet.API.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MealItem", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.MealItem", b =>
                 {
-                    b.HasOne("Food", "Food")
+                    b.HasOne("MyDietSheet.API.Models.Food", "Food")
                         .WithMany()
                         .HasForeignKey("FoodId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Meal", "Meal")
+                    b.HasOne("MyDietSheet.API.Models.Meal", "Meal")
                         .WithMany("Items")
                         .HasForeignKey("MealId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -263,15 +271,15 @@ namespace MyDietSheet.API.Migrations
                     b.Navigation("Meal");
                 });
 
-            modelBuilder.Entity("Planning", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Planning", b =>
                 {
-                    b.HasOne("Meal", "Meal")
+                    b.HasOne("MyDietSheet.API.Models.Meal", "Meal")
                         .WithMany("Plannings")
                         .HasForeignKey("MealId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Week", "Week")
+                    b.HasOne("MyDietSheet.API.Models.Week", "Week")
                         .WithMany("Plannings")
                         .HasForeignKey("WeekId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -282,29 +290,29 @@ namespace MyDietSheet.API.Migrations
                     b.Navigation("Week");
                 });
 
-            modelBuilder.Entity("Food", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Food", b =>
                 {
                     b.Navigation("FoodNutrients");
                 });
 
-            modelBuilder.Entity("Meal", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Meal", b =>
                 {
                     b.Navigation("Items");
 
                     b.Navigation("Plannings");
                 });
 
-            modelBuilder.Entity("Nutrient", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Nutrient", b =>
                 {
                     b.Navigation("FoodNutrients");
                 });
 
-            modelBuilder.Entity("User", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.User", b =>
                 {
                     b.Navigation("Meals");
                 });
 
-            modelBuilder.Entity("Week", b =>
+            modelBuilder.Entity("MyDietSheet.API.Models.Week", b =>
                 {
                     b.Navigation("Plannings");
                 });
