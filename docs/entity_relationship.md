@@ -15,6 +15,8 @@ erDiagram
         string email UK
         string password_hash
         uuid uuid UK "public_id"
+        timestamp created_at
+        timestamp updated_at
     }
     FOOD {
         int id PK
