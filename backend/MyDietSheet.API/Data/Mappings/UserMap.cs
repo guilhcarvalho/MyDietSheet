@@ -28,7 +28,7 @@ public class UserMap : IEntityTypeConfiguration<User>
             .IsUnique();
 
         // Created_at column
-        builder.Property(x => x.Created_at)
+        builder.Property(x => x.CreatedAt)
             .HasDefaultValueSql("CURRENT_TIMESTAMP")
             .ValueGeneratedOnAdd();
     }
