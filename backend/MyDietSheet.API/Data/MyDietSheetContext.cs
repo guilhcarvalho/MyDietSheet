@@ -1,14 +1,10 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using MyDietSheet.API.Models;
 
 namespace MyDietSheet.API.Data;
 
-public class MyDietSheetContext : DbContext
+public class MyDietSheetContext(DbContextOptions<MyDietSheetContext> options) : DbContext(options)
 {
-    public MyDietSheetContext(DbContextOptions<MyDietSheetContext> options) : base(options)
-    {
-    }
-
     public DbSet<Food> Foods => Set<Food>();
     public DbSet<FoodNutrient> FoodNutrients => Set<FoodNutrient>();
     public DbSet<Meal> Meals => Set<Meal>();
