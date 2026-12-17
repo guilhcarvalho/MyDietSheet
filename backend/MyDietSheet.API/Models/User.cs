@@ -1,6 +1,4 @@
-using System.ComponentModel.DataAnnotations;
-
-namespace MyDietSheet.API.Models;
+﻿namespace MyDietSheet.API.Models;
 
 public class User
 {
